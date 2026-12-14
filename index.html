@@ -88,12 +88,12 @@
           <span>✉️</span> Mensajería <span id="badgeMensajes" class="ml-auto hidden bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
         <button onclick="mostrarSeccion('pendientes')" data-sec="pendientes" data-roles="Directora,Docente,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>⏳</span> <span id="lblMenuPendientes">Pendientes y Pagos</span></button>
+        <button onclick="mostrarSeccion('matricula')" data-sec="matricula" data-roles="Directora,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>📂</span> Papeles de Matrícula</button>
         <button onclick="mostrarSeccion('circulares')" data-sec="circulares" data-roles="Directora,Docente,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>📢</span> Circulares</button>
         <button onclick="mostrarSeccion('familia')" data-sec="familia" data-roles="Directora,Docente,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>🏡</span> Jardín y Familia</button>
         <button onclick="mostrarSeccion('seguimientos')" data-sec="seguimientos" data-roles="Directora,Docente,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>📝</span> Seguimientos</button>
         <button onclick="mostrarSeccion('archivos')" data-sec="archivos" data-roles="Directora,Docente,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>📁</span> Archivos Generales</button>
         <button onclick="mostrarSeccion('asistencia')" data-sec="asistencia" data-roles="Directora,Docente,Familiar" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>📋</span> Planillas y Asistencia</button>
-        <!-- Ahora visible también para Docentes como "Mis Alumnos" -->
         <button onclick="mostrarSeccion('admisiones')" data-sec="admisiones" data-roles="Directora,Docente" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>👧</span> <span id="lblMenuAlumnos">Alumnos y Carga Excel</span></button>
         <button onclick="mostrarSeccion('usuarios')" data-sec="usuarios" data-roles="Directora" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>🔐</span> Maestras y Usuarios</button>
         <button onclick="mostrarSeccion('alertas')" data-sec="alertas" data-roles="Directora" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"><span>⚙️</span> Configuración y Alertas</button>
@@ -194,7 +194,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-4 rounded-xl bg-slate-50 border"><div class="flex justify-between text-xs font-bold mb-1"><span>Recolección datos</span><span id="pctRecoleccion">0%</span></div><div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div id="barRecoleccion" class="bg-sky-500 h-full" style="width:0%"></div></div><p id="txtRecoleccion" class="text-[11px] text-slate-500 mt-1">0 de 0</p></div>
               <div class="p-4 rounded-xl bg-slate-50 border"><div class="flex justify-between text-xs font-bold mb-1"><span>Actualización datos</span><span id="pctActualizacion">0%</span></div><div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div id="barActualizacion" class="bg-amber-500 h-full" style="width:0%"></div></div><p id="txtActualizacion" class="text-[11px] text-slate-500 mt-1">0 de 0</p></div>
-              <div class="p-4 rounded-xl bg-slate-50 border"><div class="flex justify-between text-xs font-bold mb-1"><span>Matrículas</span><span id="pctMatriculas">0%</span></div><div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div id="barMatriculas" class="bg-emerald-500 h-full" style="width:0%"></div></div><p id="txtMatriculas" class="text-[11px] text-slate-500 mt-1">0 de 0</p></div>
+              <div class="p-4 rounded-xl bg-slate-50 border"><div class="flex justify-between text-xs font-bold mb-1"><span>Matrículas (Papeles OK)</span><span id="pctMatriculas">0%</span></div><div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div id="barMatriculas" class="bg-emerald-500 h-full" style="width:0%"></div></div><p id="txtMatriculas" class="text-[11px] text-slate-500 mt-1">0 de 0</p></div>
             </div>
           </div>
           <div class="bg-white rounded-2xl border shadow-sm overflow-hidden">
@@ -258,7 +258,43 @@
           <div id="gridActividades" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- ==================== 5. CIRCULARES (DIRECTORA Y MAESTRAS SUBEN PDF) ==================== -->
+        <!-- ==================== 4B. PAPELES DE MATRÍCULA (NUEVO) ==================== -->
+        <section id="sec-matricula" class="seccion hidden space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-800">Papeles de Matrícula y Validación</h2>
+            <p class="text-sm text-slate-500">Sube los 5 documentos obligatorios en PDF o foto. Cuando la Directora apruebe los 5, la matrícula queda completa automáticamente.</p>
+          </div>
+
+          <!-- Formulario Subir Documento -->
+          <form onsubmit="subirDocumentoMatricula(event)" class="bg-white p-6 rounded-2xl border shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Estudiante *</label>
+              <select id="matEstSelect" required class="w-full border rounded-xl px-3 py-2 text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tipo de documento *</label>
+              <select id="matTipoDoc" required class="w-full border rounded-xl px-3 py-2 text-sm">
+                <option value="Registro Civil de Nacimiento">1. Registro Civil de Nacimiento</option>
+                <option value="Carné de Vacunas">2. Carné de Vacunas al día</option>
+                <option value="Certificado EPS">3. Certificado de afiliación a EPS</option>
+                <option value="Cédula Acudiente">4. Cédula de padres / acudiente</option>
+                <option value="Contrato y Foto">5. Contrato de matrícula / Foto</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Archivo (PDF o Foto) *</label>
+              <input type="file" id="matArchivo" accept=".pdf,image/*" required class="w-full border rounded-xl px-2 py-1.5 text-xs bg-slate-50">
+            </div>
+            <div class="sm:col-span-3 flex justify-end">
+              <button type="submit" id="btnSubirMat" class="px-6 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:opacity-95">📎 Subir Documento</button>
+            </div>
+          </form>
+
+          <!-- Progreso por Estudiante (Checklist de los 5 papeles) -->
+          <div id="gridCarpetasMatricula" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== 5. CIRCULARES ==================== -->
         <section id="sec-circulares" class="seccion hidden space-y-6">
           <div>
             <h2 class="text-2xl font-extrabold text-slate-800">Circulares y Autorizaciones</h2>
@@ -383,12 +419,12 @@
           </div>
         </section>
 
-        <!-- ==================== 10. ALUMNOS (DIRECTORA: EXCEL + TODOS | MAESTRA: FICHAS DE SU CURSO) ==================== -->
+        <!-- ==================== 10. ALUMNOS ==================== -->
         <section id="sec-admisiones" class="seccion hidden space-y-6">
           <div class="flex flex-wrap justify-between items-center gap-3">
             <div>
               <h2 id="tituloAlumnos" class="text-2xl font-extrabold text-slate-800">Alumnos y Carga Masiva Excel</h2>
-              <p id="subtituloAlumnos" class="text-xs text-slate-500">Sube tu Excel completo con el grado/curso en la columna final. Se crean niños y accesos de padres automáticamente.</p>
+              <p id="subtituloAlumnos" class="text-xs text-slate-500">Sube tu Excel completo con el grado/curso en la columna final. Crea alumnos, autoriza padres y envía correos de bienvenida automáticamente.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="descargarPlantillaExcel()" class="solo-admin px-3.5 py-2 rounded-xl bg-white border text-xs font-bold">📄 Plantilla Alumnos</button>
@@ -417,7 +453,7 @@
                 <tr>
                   <th class="p-4">Estudiante y Curso</th>
                   <th class="p-4">Acudiente</th>
-                  <th class="p-4">Alergias / Información del alumno</th>
+                  <th class="p-4">Alergias / Información</th>
                   <th class="p-4 text-center solo-admin">Procesos (Dat / Act / Mat)</th>
                   <th class="p-4 text-right">Acción</th>
                 </tr>
@@ -427,12 +463,12 @@
           </div>
         </section>
 
-        <!-- ==================== 11. MAESTRAS Y USUARIOS (MULTICURSO + EXCEL) ==================== -->
+        <!-- ==================== 11. MAESTRAS Y USUARIOS ==================== -->
         <section id="sec-usuarios" class="seccion hidden space-y-6">
           <div class="flex flex-wrap justify-between items-center gap-3">
             <div>
               <h2 class="text-2xl font-extrabold text-slate-800">Maestras y Usuarios</h2>
-              <p class="text-xs text-slate-500">En el Excel, coloca en la última columna los cursos separados por coma (ej: <strong>Párvulos, Prejardín</strong>) para maestras de apoyo.</p>
+              <p class="text-xs text-slate-500">Sube tu Excel de maestras (envía bienvenida automática) o usa el botón <strong>Enviar acceso</strong> en cada fila.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="descargarPlantillaMaestras()" class="px-3.5 py-2 rounded-xl bg-white border text-xs font-bold">📄 Plantilla Maestras</button>
@@ -449,10 +485,8 @@
             <input type="text" id="usrTel" placeholder="Teléfono" class="border rounded-xl px-3 py-2 text-sm">
             <select id="usrRol" class="border rounded-xl px-3 py-2 text-sm"><option value="Docente">Docente (Maestra)</option><option value="Familiar">Familiar</option><option value="Directora">Directora</option></select>
             <select id="usrEstudiante" class="sm:col-span-2 border rounded-xl px-3 py-2 text-sm"></select>
-
-            <!-- Selección de 1 o varios cursos para Maestras -->
-            <div class="sm:col-span-2 lg:col-span-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-              <p class="text-xs font-bold text-slate-600 mb-2">Curso(s) asignados (puedes marcar varios si es maestra de apoyo):</p>
+            <div class="sm:col-span-2 lg:col-span-3 bg-slate-50 p-3.5 rounded-xl border">
+              <p class="text-xs font-bold text-slate-600 mb-2">Curso(s) asignados (marca varios si es maestra de apoyo):</p>
               <div class="flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
                 <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="chkCursoUsr accent-sky-600" value="Párvulos"> Párvulos</label>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="chkCursoUsr accent-sky-600" value="Prejardín"> Prejardín</label>
@@ -461,12 +495,11 @@
                 <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="chkCursoUsr accent-amber-500" value="Todos"> Todos los cursos</label>
               </div>
             </div>
-
             <div class="sm:col-span-2 lg:col-span-3 flex justify-end"><button type="submit" class="px-6 py-2 rounded-xl bg-primary text-white text-xs font-bold">Guardar Usuario</button></div>
           </form>
 
           <div class="bg-white rounded-2xl border shadow-sm overflow-x-auto">
-            <table class="w-full text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-4">Nombre</th><th class="p-4">Correo / Tel</th><th class="p-4">Rol</th><th class="p-4">Curso(s) / Niño</th><th class="p-4 text-right">Acción</th></tr></thead><tbody id="tablaUsuarios" class="divide-y divide-slate-100"></tbody></table>
+            <table class="w-full text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-4">Nombre</th><th class="p-4">Correo / Tel</th><th class="p-4">Rol</th><th class="p-4">Curso(s) / Niño</th><th class="p-4 text-right">Acciones</th></tr></thead><tbody id="tablaUsuarios" class="divide-y divide-slate-100"></tbody></table>
           </div>
         </section>
 
@@ -522,12 +555,14 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const TODOS_CURSOS = ['Párvulos', 'Prejardín', 'Jardín', 'Transición'];
+    const DOCS_REQUERIDOS = ['Registro Civil de Nacimiento', 'Carné de Vacunas', 'Certificado EPS', 'Cédula Acudiente', 'Contrato y Foto'];
+
     let modoAuth = 'login', jardinActual = null, usuarioActual = null, filtroPagoDash = 'Todos';
     let estudiantes = [], pagos = [], gastos = [], actividades = [], mensajes = [], usuarios = [], archivos = [], seguimientos = [];
-    let circulares = [], confirmaciones = [], minuta = [], album = [], autorizados = [], medicamentos = [];
+    let circulares = [], confirmaciones = [], minuta = [], album = [], autorizados = [], medicamentos = [], docsMatricula = [];
     const hoy = new Date(), hoyISO = hoy.toISOString().split('T')[0];
 
-    function mostrarToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3500); }
+    function mostrarToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3800); }
     function formatoCOP(n) { return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n || 0); }
 
     async function subirArchivoStorage(file, carpeta) {
@@ -538,11 +573,45 @@
       return db.storage.from('kinder-archivos').getPublicUrl(ruta).data.publicUrl;
     }
 
-    // ==================== LÓGICA MULTICURSO POR ROL ====================
-    function parseCursos(texto) {
-      if (!texto) return ['Todos'];
-      return String(texto).split(/[,;|]/).map(s => s.trim()).filter(Boolean);
+    // ==================== MOTOR DE CORREOS (INDIVIDUAL Y MASIVO) ====================
+    function construirBienvenida(nombre, email, rol) {
+      const linkApp = window.location.origin + window.location.pathname;
+      return {
+        to: email,
+        subject: `[${jardinActual?.nombre || 'OK-Kinder'}] Bienvenido(a) — Tu acceso está listo`,
+        body: `Hola ${nombre},\n\nTu cuenta en ${jardinActual?.nombre || 'OK-Kinder'} ya fue habilitada con perfil de ${rol}.\n\nCómo ingresar en 2 pasos:\n1. Entra al enlace: ${linkApp}\n2. Haz clic en "Crear Cuenta" usando este mismo correo (${email}) y elige tu contraseña, o entra directo con Google.\n\nConsejo: Desde tu celular puedes agregar OK-Kinder a tu pantalla de inicio para usarla como app.\n\nSaludos,\n${jardinActual?.nombre || 'OK-Kinder'}`
+      };
     }
+
+    async function dispararAlertaCorreo(emailDestino, asunto, cuerpo) {
+      const webhook = jardinActual?.webhook_correo_url;
+      if (!webhook || !emailDestino) return false;
+      try {
+        await fetch(webhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: emailDestino, subject: '[OK-Kinder] ' + asunto, body: cuerpo }) });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function enviarCorreosEnBloque(listaCorreos) {
+      const webhook = jardinActual?.webhook_correo_url;
+      if (!webhook || !listaCorreos.length) return false;
+      try {
+        await fetch(webhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ correos: listaCorreos }) });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function enviarAccesoIndividual(nombre, email, rol) {
+      if (!jardinActual?.webhook_correo_url) {
+        return mostrarToast('⚠️ Primero pega la URL de Google Apps Script en Configuración y Alertas.');
+      }
+      const c = construirBienvenida(nombre, email, rol);
+      await dispararAlertaCorreo(c.to, c.subject.replace('[OK-Kinder] ', ''), c.body);
+      mostrarToast(`✉️ Correo de bienvenida enviado a ${email}`);
+    }
+
+    // ==================== ROLES Y MULTICURSO ====================
+    function parseCursos(texto) { return texto ? String(texto).split(/[,;|]/).map(s => s.trim()).filter(Boolean) : ['Todos']; }
     function getHijosFamiliar() {
       if (usuarioActual.rol !== 'Familiar') return [];
       return estudiantes.filter(e => e.id === usuarioActual.estudiante_id || (e.acudiente_email && e.acudiente_email.toLowerCase() === usuarioActual.email.toLowerCase()));
@@ -562,10 +631,7 @@
     function nivelPermitido(nivelItem) {
       if (usuarioActual.rol === 'Directora' || !nivelItem || nivelItem.toLowerCase() === 'todos') return true;
       const items = parseCursos(nivelItem).map(c => c.toLowerCase());
-      if (usuarioActual.rol === 'Docente') {
-        const mis = getCursosDocente().map(c => c.toLowerCase());
-        return items.some(i => mis.includes(i));
-      }
+      if (usuarioActual.rol === 'Docente') return items.some(i => getCursosDocente().map(c => c.toLowerCase()).includes(i));
       const hijos = getHijosFamiliar();
       return hijos.length === 0 ? true : hijos.some(h => items.includes((h.nivel || '').toLowerCase()));
     }
@@ -584,12 +650,6 @@
       const enMora = est.estado_pago !== 'Al día' && hoy.getDate() > diaLimite && pctMora > 0;
       const mora = enMora ? Math.round(base * (pctMora / 100)) : 0;
       return { base, mora, total: base + mora, enMora };
-    }
-
-    async function dispararAlertaCorreo(emailDestino, asunto, cuerpo) {
-      const webhook = jardinActual?.webhook_correo_url;
-      if (!webhook || !emailDestino) return;
-      try { await fetch(webhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: emailDestino, subject: '[OK-Kinder] ' + asunto, body: cuerpo }) }); } catch (e) {}
     }
 
     // ==================== AUTH ====================
@@ -675,8 +735,8 @@
       document.getElementById('lblMenuAlumnos').textContent = rol === 'Docente' ? 'Mis Alumnos' : 'Alumnos y Carga Excel';
       document.getElementById('tituloAlumnos').textContent = rol === 'Docente' ? 'Mis Alumnos (Registro de Información)' : 'Alumnos y Carga Masiva Excel';
       document.getElementById('subtituloAlumnos').textContent = rol === 'Docente'
-        ? `Cursos asignados: ${usuarioActual.nivel_asignado || 'Todos'}. Aquí puedes registrar o actualizar alergias y notas de cada niño.`
-        : 'Sube tu Excel completo con el grado/curso en la columna final. Se crean niños y accesos de padres automáticamente.';
+        ? `Cursos asignados: ${usuarioActual.nivel_asignado || 'Todos'}. Registra alergias y notas pedagógicas.`
+        : 'Sube tu Excel completo con el grado/curso en la columna final. Crea alumnos, autoriza padres y envía correos de bienvenida automáticamente.';
       document.getElementById('tabBtnCertificados').classList.toggle('hidden', rol === 'Docente');
 
       document.getElementById('cfgModuloMed').checked = !!jardinActual?.modulo_medicamentos;
@@ -702,13 +762,117 @@
 
     async function recargarTodo() {
       await cargarEstudiantes();
-      await Promise.all([cargarPagos(), cargarGastos(), cargarActividades(), cargarMensajes(), cargarUsuarios(), cargarArchivos(), cargarSeguimientos(), cargarCirculares(), cargarMinuta(), cargarAlbum(), cargarAutorizados(), cargarMedicamentos()]);
+      await Promise.all([
+        cargarPagos(), cargarGastos(), cargarActividades(), cargarMensajes(), cargarUsuarios(),
+        cargarArchivos(), cargarSeguimientos(), cargarCirculares(), cargarMinuta(), cargarAlbum(),
+        cargarAutorizados(), cargarMedicamentos(), cargarDocsMatricula()
+      ]);
       await cargarAsistencia();
       renderTablero();
       if (usuarioActual.rol === 'Directora') renderDashboardDirectora();
     }
 
-    // ==================== EXCEL ALUMNOS (CURSO EN COLUMNA FINAL) ====================
+    // ==================== PAPELES DE MATRÍCULA (NUEVO) ====================
+    async function cargarDocsMatricula() {
+      const { data } = await db.from('kinder_documentos_matricula').select('*').eq('jardin_id', jardinActual.id).order('created_at', { ascending: false });
+      docsMatricula = data || [];
+      const vis = getEstudiantesVisibles();
+      document.getElementById('matEstSelect').innerHTML = vis.map(e => `<option value="${e.id}">${e.nombre_completo} (${e.nivel})</option>`).join('');
+
+      const cont = document.getElementById('gridCarpetasMatricula');
+      if (!vis.length) { cont.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-slate-400">No hay estudiantes vinculados todavía.</div>`; return; }
+
+      cont.innerHTML = vis.map(est => {
+        const docsEst = docsMatricula.filter(d => d.estudiante_id === est.id);
+        const aprobadosCount = DOCS_REQUERIDOS.filter(tipo => docsEst.some(d => d.tipo_documento === tipo && d.estado === 'Aprobado')).length;
+        const pct = Math.round((aprobadosCount / DOCS_REQUERIDOS.length) * 100);
+        return `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+              <div>
+                <h3 class="font-heading font-bold text-base text-slate-800">${est.nombre_completo} <span class="text-xs text-sky-700">(${est.nivel})</span></h3>
+                <p class="text-xs text-slate-500">Acudiente: ${est.acudiente_nombre} • Documentos aprobados: <strong>${aprobadosCount} de ${DOCS_REQUERIDOS.length}</strong></p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${pct === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                ${pct === 100 ? '✅ Matrícula Completa' : `⏳ ${pct}% Completado`}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${DOCS_REQUERIDOS.map(tipo => {
+                const doc = docsEst.find(d => d.tipo_documento === tipo);
+                if (!doc) {
+                  return `<div class="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex justify-between items-center text-xs">
+                    <span class="font-semibold text-slate-600">📄 ${tipo}</span>
+                    <span class="text-slate-400 font-bold">Falta subir</span>
+                  </div>`;
+                }
+                const colorEstado = doc.estado === 'Aprobado' ? 'bg-emerald-100 text-emerald-700' : doc.estado === 'Rechazado' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
+                return `<div class="p-3 rounded-xl border border-slate-200 bg-white space-y-2 text-xs">
+                  <div class="flex justify-between items-center gap-2">
+                    <span class="font-bold text-slate-800">📄 ${tipo}</span>
+                    <span class="px-2 py-0.5 rounded-full font-bold ${colorEstado}">${doc.estado}</span>
+                  </div>
+                  ${doc.observacion ? `<p class="text-[11px] text-rose-600">Nota: ${doc.observacion}</p>` : ''}
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <a href="${doc.archivo_url}" target="_blank" class="text-primary font-bold hover:underline">Abrir archivo</a>
+                    ${usuarioActual.rol === 'Directora' ? `
+                      <div class="flex gap-1.5">
+                        <button onclick="validarDocMatricula('${doc.id}','${est.id}','Aprobado','${est.acudiente_email||''}','${tipo}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">✓ Aprobar</button>
+                        <button onclick="validarDocMatricula('${doc.id}','${est.id}','Rechazado','${est.acudiente_email||''}','${tipo}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">✕ Rechazar</button>
+                      </div>` : ''}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function subirDocumentoMatricula(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubirMat'); btn.textContent = 'Subiendo...'; btn.disabled = true;
+      const file = document.getElementById('matArchivo').files[0];
+      const url = await subirArchivoStorage(file, 'matricula');
+      if (url) {
+        await db.from('kinder_documentos_matricula').insert([{
+          jardin_id: jardinActual.id,
+          estudiante_id: document.getElementById('matEstSelect').value,
+          tipo_documento: document.getElementById('matTipoDoc').value,
+          archivo_url: url, estado: 'En revisión', subido_por: usuarioActual.nombre_completo
+        }]);
+        e.target.reset();
+        mostrarToast('✅ Documento subido para revisión');
+      }
+      btn.textContent = '📎 Subir Documento'; btn.disabled = false;
+      await recargarTodo();
+    }
+
+    async function validarDocMatricula(docId, estId, nuevoEstado, emailAcu, tipoDoc) {
+      let obs = '';
+      if (nuevoEstado === 'Rechazado') {
+        obs = prompt('Indica el motivo del rechazo (ej: foto borrosa o documento vencido):') || 'Por favor vuelve a subir este documento más legible.';
+      }
+      await db.from('kinder_documentos_matricula').update({ estado: nuevoEstado, observacion: obs }).eq('id', docId);
+
+      // Verificar si ya tiene los 5 documentos aprobados para marcar matrícula completa automáticamente
+      const { data: docsEst } = await db.from('kinder_documentos_matricula').select('*').eq('estudiante_id', estId).eq('estado', 'Aprobado');
+      const aprobadosUnicos = new Set((docsEst || []).map(d => d.tipo_documento));
+      if (aprobadosUnicos.size >= DOCS_REQUERIDOS.length) {
+        await db.from('kinder_estudiantes').update({ matricula_completa: true }).eq('id', estId);
+      }
+
+      if (emailAcu) {
+        const msg = nuevoEstado === 'Aprobado'
+          ? `Tu documento "${tipoDoc}" fue APROBADO por la dirección.`
+          : `Tu documento "${tipoDoc}" requiere corrección. Motivo: ${obs}\n\nIngresa a OK-Kinder → Papeles de Matrícula para subirlo nuevamente.`;
+        await dispararAlertaCorreo(emailAcu, `Documento de matrícula: ${nuevoEstado}`, msg);
+      }
+      mostrarToast(`Documento marcado como ${nuevoEstado}`);
+      await recargarTodo();
+    }
+
+    // ==================== EXCEL ALUMNOS + CORREOS DE BIENVENIDA ====================
     function descargarPlantillaExcel() {
       const ws = XLSX.utils.json_to_sheet([
         { Nombre: 'Sofía Martínez', Acudiente: 'Carolina Gómez', Correo: 'mama.sofia@gmail.com', Telefono: '3001234567', Pension: 250000, Alergias: 'Ninguna', Curso: 'Jardín' },
@@ -724,17 +888,13 @@
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
         const loteEst = rows.map(x => {
           const vals = Object.values(x);
-          const ultimaCol = vals.length ? String(vals[vals.length - 1]).trim() : 'Jardín';
-          const cursoFinal = x.Curso || x.curso || x.Grado || x.grado || x.Nivel || x.nivel || ultimaCol || 'Jardín';
+          const cursoFinal = x.Curso || x.curso || x.Grado || x.grado || x.Nivel || x.nivel || (vals.length ? String(vals[vals.length - 1]).trim() : 'Jardín');
           return {
-            jardin_id: jardinActual.id,
-            nombre_completo: x.Nombre || x.nombre || x.Estudiante || 'Sin nombre',
-            acudiente_nombre: x.Acudiente || x.acudiente || x.Padre || 'Sin acudiente',
+            jardin_id: jardinActual.id, nombre_completo: x.Nombre || x.nombre || 'Sin nombre',
+            acudiente_nombre: x.Acudiente || x.acudiente || 'Sin acudiente',
             acudiente_email: String(x.Correo || x.Email || x.correo || '').trim().toLowerCase(),
-            acudiente_telefono: String(x.Telefono || x.telefono || x.Celular || ''),
-            valor_pension: Number(x.Pension || x.pension || 250000),
-            alergias_notas: x.Alergias || x.alergias || x.Notas || 'Ninguna',
-            nivel: cursoFinal
+            acudiente_telefono: String(x.Telefono || x.telefono || ''), valor_pension: Number(x.Pension || x.pension || 250000),
+            alergias_notas: x.Alergias || x.alergias || 'Ninguna', nivel: cursoFinal
           };
         });
         const { data: insertados } = await db.from('kinder_estudiantes').insert(loteEst).select();
@@ -742,14 +902,19 @@
           jardin_id: jardinActual.id, nombre_completo: est.acudiente_nombre, email: est.acudiente_email,
           telefono: est.acudiente_telefono, rol: 'Familiar', nivel_asignado: est.nivel, estudiante_id: est.id
         }));
-        if (padresAuto.length) await db.from('kinder_usuarios').upsert(padresAuto, { onConflict: 'email' });
-        mostrarToast(`🎉 ${loteEst.length} alumnos y ${padresAuto.length} padres cargados`);
+        if (padresAuto.length) {
+          await db.from('kinder_usuarios').upsert(padresAuto, { onConflict: 'email' });
+          const enviados = await enviarCorreosEnBloque(padresAuto.map(p => construirBienvenida(p.nombre_completo, p.email, 'Familiar')));
+          mostrarToast(`🎉 ${loteEst.length} alumnos cargados${enviados ? ' y correos de bienvenida enviados' : ''}`);
+        } else {
+          mostrarToast(`🎉 ${loteEst.length} alumnos cargados`);
+        }
         ev.target.value = ''; await recargarTodo();
       };
       r.readAsBinaryString(f);
     }
 
-    // ==================== EXCEL MAESTRAS (1 O MÁS CURSOS EN COLUMNA FINAL) ====================
+    // ==================== EXCEL MAESTRAS + CORREOS DE BIENVENIDA ====================
     function descargarPlantillaMaestras() {
       const ws = XLSX.utils.json_to_sheet([
         { Nombre: 'Laura Pérez', Correo: 'profe.laura@gmail.com', Telefono: '3105551234', Cursos: 'Jardín' },
@@ -765,58 +930,45 @@
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
         const lote = rows.filter(x => x.Correo || x.Email || x.correo).map(x => {
           const vals = Object.values(x);
-          const ultimaCol = vals.length ? String(vals[vals.length - 1]).trim() : 'Todos';
-          const cursosFinal = x.Cursos || x.cursos || x.Curso || x.curso || x.Grado || x.grado || ultimaCol || 'Todos';
+          const cursosFinal = x.Cursos || x.cursos || x.Curso || x.curso || (vals.length ? String(vals[vals.length - 1]).trim() : 'Todos');
           return {
             jardin_id: jardinActual.id, nombre_completo: x.Nombre || x.nombre || 'Docente',
             email: String(x.Correo || x.Email || x.correo).trim().toLowerCase(),
             telefono: String(x.Telefono || x.telefono || ''), rol: 'Docente', nivel_asignado: cursosFinal
           };
         });
-        if (lote.length) await db.from('kinder_usuarios').upsert(lote, { onConflict: 'email' });
-        mostrarToast(`🎉 ${lote.length} maestras cargadas`);
+        if (lote.length) {
+          await db.from('kinder_usuarios').upsert(lote, { onConflict: 'email' });
+          const enviados = await enviarCorreosEnBloque(lote.map(d => construirBienvenida(d.nombre_completo, d.email, 'Docente')));
+          mostrarToast(`🎉 ${lote.length} maestras cargadas${enviados ? ' y correos enviados' : ''}`);
+        }
         ev.target.value = ''; await recargarTodo();
       };
       r.readAsBinaryString(f);
     }
 
-    // ==================== ESTUDIANTES (DIRECTORA Y MAESTRA REGISTRAN INFO) ====================
+    // ==================== ESTUDIANTES Y USUARIOS ====================
     async function cargarEstudiantes() {
       const { data } = await db.from('kinder_estudiantes').select('*').eq('jardin_id', jardinActual.id).order('nombre_completo');
       estudiantes = data || [];
-      const visibles = getEstudiantesVisibles();
-      const esAdmin = usuarioActual.rol === 'Directora';
+      const visibles = getEstudiantesVisibles(), esAdmin = usuarioActual.rol === 'Directora';
       document.getElementById('tablaEstudiantes').innerHTML = visibles.length ? visibles.map(e => `
         <tr class="hover:bg-slate-50">
           <td class="p-4 font-bold">${e.nombre_completo}<div class="text-[11px] text-sky-700 font-semibold">${e.nivel}</div></td>
           <td class="p-4 text-xs">${e.acudiente_nombre}<br><span class="text-slate-400">${e.acudiente_telefono || e.acudiente_email || ''}</span></td>
-          <td class="p-4">
-            <div class="flex gap-2">
-              <input type="text" id="nota_est_${e.id}" value="${(e.alergias_notas || '').replace(/"/g, '&quot;')}" placeholder="Alergias / notas pedagógicas..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1 text-xs">
-              <button onclick="guardarNotaAlumno('${e.id}')" class="px-2.5 py-1 rounded-lg bg-primary text-white text-[11px] font-bold shrink-0">Guardar</button>
-            </div>
-          </td>
-          <td class="p-4 text-center space-x-2" style="${esAdmin ? '' : 'display:none'}">
+          <td class="p-4"><div class="flex gap-2"><input type="text" id="nota_est_${e.id}" value="${(e.alergias_notas||'').replace(/"/g,'&quot;')}" class="w-full border rounded-lg px-2.5 py-1 text-xs"><button onclick="guardarNotaAlumno('${e.id}')" class="px-2.5 py-1 rounded-lg bg-primary text-white text-[11px] font-bold shrink-0">Guardar</button></div></td>
+          <td class="p-4 text-center space-x-2" style="${esAdmin?'':'display:none'}">
             <input type="checkbox" title="Recolección" ${e.datos_recolectados?'checked':''} onchange="toggleProcesoEst('${e.id}','datos_recolectados',this.checked)">
             <input type="checkbox" title="Actualización" ${e.datos_actualizados?'checked':''} onchange="toggleProcesoEst('${e.id}','datos_actualizados',this.checked)">
             <input type="checkbox" title="Matrícula" ${e.matricula_completa?'checked':''} onchange="toggleProcesoEst('${e.id}','matricula_completa',this.checked)">
           </td>
-          <td class="p-4 text-right">
-            ${esAdmin ? `<button onclick="eliminarEstudiante('${e.id}')" class="text-xs text-rose-500 font-bold">Eliminar</button>` : `<span class="text-[11px] text-slate-400">Curso asignado</span>`}
-          </td>
+          <td class="p-4 text-right">${esAdmin ? `<button onclick="eliminarEstudiante('${e.id}')" class="text-xs text-rose-500 font-bold">Eliminar</button>` : `<span class="text-[11px] text-slate-400">Curso asignado</span>`}</td>
         </tr>
-      `).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-400">No hay estudiantes en tu(s) curso(s).</td></tr>`;
-      document.getElementById('usrEstudiante').innerHTML = `<option value="">-- Niño vinculado (solo si es Familiar) --</option>` + estudiantes.map(e => `<option value="${e.id}">${e.nombre_completo} (${e.nivel})</option>`).join('');
+      `).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-400">Sin estudiantes.</td></tr>`;
+      document.getElementById('usrEstudiante').innerHTML = `<option value="">-- Niño vinculado (solo Familiar) --</option>` + estudiantes.map(e => `<option value="${e.id}">${e.nombre_completo} (${e.nivel})</option>`).join('');
       renderPagosQR(); renderCertificados();
     }
-
-    async function guardarNotaAlumno(id) {
-      const val = document.getElementById('nota_est_' + id).value.trim();
-      await db.from('kinder_estudiantes').update({ alergias_notas: val }).eq('id', id);
-      const est = estudiantes.find(x => x.id === id); if (est) est.alergias_notas = val;
-      mostrarToast('✅ Información del alumno actualizada');
-    }
-
+    async function guardarNotaAlumno(id) { const val = document.getElementById('nota_est_' + id).value.trim(); await db.from('kinder_estudiantes').update({ alergias_notas: val }).eq('id', id); mostrarToast('✅ Información actualizada'); }
     async function toggleProcesoEst(id, campo, valor) { await db.from('kinder_estudiantes').update({ [campo]: valor }).eq('id', id); const est = estudiantes.find(x => x.id === id); if (est) est[campo] = valor; if (usuarioActual.rol === 'Directora') renderDashboardDirectora(); }
     async function guardarEstudiante(e) {
       e.preventDefault();
@@ -828,32 +980,37 @@
         valor_pension: Number(document.getElementById('estPension').value) || 250000
       }]).select().single();
       if (emailAcu && creado) await db.from('kinder_usuarios').upsert([{ jardin_id: jardinActual.id, nombre_completo: creado.acudiente_nombre, email: emailAcu, telefono: creado.acudiente_telefono, rol: 'Familiar', nivel_asignado: creado.nivel, estudiante_id: creado.id }], { onConflict: 'email' });
-      e.target.reset(); document.getElementById('formEstudiante').classList.add('hidden'); mostrarToast('✅ Alumno registrado'); await recargarTodo();
+      e.target.reset(); document.getElementById('formEstudiante').classList.add('hidden'); mostrarToast('✅ Alumno guardado'); await recargarTodo();
     }
     async function eliminarEstudiante(id) { if (!confirm('¿Eliminar alumno?')) return; await db.from('kinder_estudiantes').delete().eq('id', id); await recargarTodo(); }
 
-    // ==================== USUARIOS MULTICURSO ====================
     async function cargarUsuarios() {
       const { data } = await db.from('kinder_usuarios').select('*, kinder_estudiantes(nombre_completo)').eq('jardin_id', jardinActual.id).order('created_at', { ascending: false });
       usuarios = data || [];
       if (usuarioActual.rol === 'Directora') {
-        document.getElementById('tablaUsuarios').innerHTML = usuarios.map(u => `<tr><td class="p-4 font-bold">${u.nombre_completo}</td><td class="p-4 text-xs">${u.email}<br><span class="text-slate-400">${u.telefono||''}</span></td><td class="p-4"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">${u.rol}</span></td><td class="p-4 text-xs">${u.rol==='Docente'?'Cursos: <strong>'+(u.nivel_asignado||'Todos')+'</strong>':(u.kinder_estudiantes?.nombre_completo||'—')}</td><td class="p-4 text-right"><button onclick="eliminarUsuario('${u.id}')" class="text-xs text-rose-500 font-bold">Quitar</button></td></tr>`).join('');
+        document.getElementById('tablaUsuarios').innerHTML = usuarios.map(u => `
+          <tr>
+            <td class="p-4 font-bold">${u.nombre_completo}</td>
+            <td class="p-4 text-xs">${u.email}<br><span class="text-slate-400">${u.telefono||''}</span></td>
+            <td class="p-4"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">${u.rol}</span></td>
+            <td class="p-4 text-xs">${u.rol==='Docente'?'Cursos: <strong>'+(u.nivel_asignado||'Todos')+'</strong>':(u.kinder_estudiantes?.nombre_completo||'—')}</td>
+            <td class="p-4 text-right space-x-2">
+              <button onclick="enviarAccesoIndividual('${u.nombre_completo.replace(/'/g,'')}','${u.email}','${u.rol}')" class="px-2.5 py-1 rounded-lg bg-sky-50 text-primary text-xs font-bold hover:bg-sky-100">✉️ Enviar acceso</button>
+              <button onclick="eliminarUsuario('${u.id}')" class="text-xs text-rose-500 font-bold">Quitar</button>
+            </td>
+          </tr>`).join('');
       }
     }
     async function guardarUsuarioRol(e) {
       e.preventDefault();
       const marcados = Array.from(document.querySelectorAll('.chkCursoUsr:checked')).map(c => c.value);
       const cursosStr = marcados.length ? (marcados.includes('Todos') ? 'Todos' : marcados.join(', ')) : 'Todos';
-      await db.from('kinder_usuarios').upsert([{
-        jardin_id: jardinActual.id, nombre_completo: document.getElementById('usrNombre').value.trim(),
-        email: document.getElementById('usrEmail').value.trim().toLowerCase(), telefono: document.getElementById('usrTel').value.trim(),
-        rol: document.getElementById('usrRol').value, nivel_asignado: cursosStr, estudiante_id: document.getElementById('usrEstudiante').value || null
-      }], { onConflict: 'email' });
-      e.target.reset(); mostrarToast('✅ Usuario y cursos guardados'); await recargarTodo();
+      await db.from('kinder_usuarios').upsert([{ jardin_id: jardinActual.id, nombre_completo: document.getElementById('usrNombre').value.trim(), email: document.getElementById('usrEmail').value.trim().toLowerCase(), telefono: document.getElementById('usrTel').value.trim(), rol: document.getElementById('usrRol').value, nivel_asignado: cursosStr, estudiante_id: document.getElementById('usrEstudiante').value || null }], { onConflict: 'email' });
+      e.target.reset(); mostrarToast('✅ Usuario guardado'); await recargarTodo();
     }
     async function eliminarUsuario(id) { if (!confirm('¿Quitar usuario?')) return; await db.from('kinder_usuarios').delete().eq('id', id); await recargarTodo(); }
 
-    // ==================== CIRCULARES, ARCHIVOS, ÁLBUM, MINUTA, AUTORIZADOS, MEDICAMENTOS ====================
+    // ==================== RESTO DE MÓDULOS ====================
     async function cargarCirculares() {
       const [cRes, confRes] = await Promise.all([db.from('kinder_circulares').select('*').eq('jardin_id', jardinActual.id).order('created_at', { ascending: false }), db.from('kinder_circulares_confirmaciones').select('*')]);
       circulares = (cRes.data || []).filter(c => nivelPermitido(c.nivel)); confirmaciones = confRes.data || [];
@@ -862,12 +1019,7 @@
         return `<div class="bg-white p-5 rounded-2xl border ${miConf?'border-slate-200':'border-amber-400'} shadow-sm space-y-3"><div class="flex justify-between text-xs"><span class="px-2.5 py-0.5 rounded bg-sky-50 text-sky-700 font-bold">${c.nivel}</span><span class="text-slate-400">${new Date(c.created_at).toLocaleDateString('es-CO')}</span></div><h3 class="font-heading font-bold text-lg">${c.titulo}</h3>${c.contenido?`<p class="text-sm text-slate-600 whitespace-pre-line">${c.contenido}</p>`:''}${c.pdf_url?`<div><a href="${c.pdf_url}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">📄 Abrir / Descargar PDF</a></div>`:''}<div class="pt-3 border-t flex flex-wrap items-center justify-between gap-3"><div>${miConf?`<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✓ ${miConf.estado}</span>`:`<button onclick="confirmarCircular('${c.id}','${c.requiere_autorizacion?'Leído y Autorizado':'Leído'}')" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold">${c.requiere_autorizacion?'✓ Leído y Autorizado':'✓ Marcar Leído'}</button>`}</div>${usuarioActual.rol!=='Familiar'?`<span class="text-xs text-slate-500">Confirmaciones: <strong>${confs.length}</strong></span>`:''}</div></div>`;
       }).join('') : `<div class="bg-white p-6 rounded-2xl text-center text-slate-400">Sin circulares.</div>`;
     }
-    async function guardarCircular(e) {
-      e.preventDefault(); const btn = document.getElementById('btnPubCircular'); btn.textContent = 'Subiendo...'; btn.disabled = true;
-      const archivo = document.getElementById('cirArchivo').files[0], pdf_url = archivo ? await subirArchivoStorage(archivo, 'circulares') : '';
-      await db.from('kinder_circulares').insert([{ jardin_id: jardinActual.id, titulo: document.getElementById('cirTitulo').value.trim(), nivel: document.getElementById('cirNivel').value, contenido: document.getElementById('cirContenido').value.trim(), pdf_url: pdf_url || '', requiere_autorizacion: document.getElementById('cirReqAuth').checked, alerta_persistente: document.getElementById('cirAlerta').checked }]);
-      btn.textContent = 'Publicar Circular'; btn.disabled = false; e.target.reset(); mostrarToast('✅ Circular publicada'); await recargarTodo();
-    }
+    async function guardarCircular(e) { e.preventDefault(); const btn = document.getElementById('btnPubCircular'); btn.textContent = 'Subiendo...'; btn.disabled = true; const archivo = document.getElementById('cirArchivo').files[0], pdf_url = archivo ? await subirArchivoStorage(archivo, 'circulares') : ''; await db.from('kinder_circulares').insert([{ jardin_id: jardinActual.id, titulo: document.getElementById('cirTitulo').value.trim(), nivel: document.getElementById('cirNivel').value, contenido: document.getElementById('cirContenido').value.trim(), pdf_url: pdf_url || '', requiere_autorizacion: document.getElementById('cirReqAuth').checked, alerta_persistente: document.getElementById('cirAlerta').checked }]); btn.textContent = 'Publicar Circular'; btn.disabled = false; e.target.reset(); mostrarToast('✅ Circular publicada'); await recargarTodo(); }
     async function confirmarCircular(circularId, estado) { await db.from('kinder_circulares_confirmaciones').upsert([{ circular_id: circularId, usuario_email: usuarioActual.email, usuario_nombre: usuarioActual.nombre_completo, estado }], { onConflict: 'circular_id,usuario_email' }); mostrarToast('✅ Confirmado'); await recargarTodo(); }
 
     async function cargarArchivos() { const { data } = await db.from('kinder_archivos').select('*').eq('jardin_id', jardinActual.id).order('created_at', { ascending: false }); archivos = data || []; document.getElementById('listaArchivos').innerHTML = archivos.length ? archivos.map(a => `<div class="bg-white p-4 rounded-2xl border shadow-sm flex justify-between items-center"><div><p class="font-bold">📄 ${a.titulo}</p><p class="text-xs text-slate-500">${a.descripcion||''}</p></div><a href="${a.enlace_url}" target="_blank" class="px-4 py-2 rounded-xl bg-sky-50 text-primary text-xs font-bold">Abrir PDF</a></div>`).join('') : `<div class="bg-white p-6 rounded-2xl text-center text-slate-400">Sin archivos.</div>`; }
@@ -889,7 +1041,6 @@
     async function cargarMedicamentos() { const { data } = await db.from('kinder_medicamentos').select('*').eq('jardin_id', jardinActual.id).order('created_at', { ascending: false }); medicamentos = data || []; document.getElementById('listaMedicamentos').innerHTML = medicamentos.length ? medicamentos.map(m => `<div class="bg-white p-4 rounded-2xl border shadow-sm"><p class="font-bold">💊 ${m.estudiante_nombre} — ${m.medicamento}</p><p class="text-sm text-sky-700 font-semibold">${m.dosis_horario}</p><p class="text-xs text-slate-500">${m.observaciones||''} • ${m.autorizado_por}</p></div>`).join('') : `<div class="bg-white p-6 rounded-2xl text-center text-slate-400">Sin registros.</div>`; }
     async function guardarMedicamento(e) { e.preventDefault(); await db.from('kinder_medicamentos').insert([{ jardin_id: jardinActual.id, estudiante_nombre: document.getElementById('medEst').value.trim(), medicamento: document.getElementById('medNombre').value.trim(), dosis_horario: document.getElementById('medDosis').value.trim(), observaciones: document.getElementById('medObs').value.trim(), autorizado_por: usuarioActual.nombre_completo }]); e.target.reset(); mostrarToast('✅ Guardado'); await cargarMedicamentos(); }
 
-    // ==================== DASHBOARD, TABLERO, MENSAJERÍA, ASISTENCIA ====================
     function setFiltroPagoDash(f) { filtroPagoDash = f; ['Todos','Al día','Pendiente'].forEach(x => { const id = x==='Todos'?'fpTodos':x==='Al día'?'fpAlDia':'fpPendiente'; document.getElementById(id).className = f===x?'px-3 py-1.5 rounded-lg bg-white shadow-sm':'px-3 py-1.5 rounded-lg text-slate-600'; }); renderDashboardDirectora(); }
     function renderDashboardDirectora() {
       const totIng = pagos.reduce((s, p) => s + Number(p.monto || 0), 0), totGas = gastos.reduce((s, g) => s + Number(g.monto || 0), 0);
@@ -912,10 +1063,11 @@
       document.getElementById('previewMensajes').innerHTML = mensajes.slice(0,5).map(m => `<div onclick="mostrarSeccion('mensajeria')" class="px-5 py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-4"><div class="flex items-start gap-3 min-w-0"><span class="${m.leido?'opacity-30':'text-emerald-500'}">✉️</span><div class="min-w-0"><p class="text-sm ${m.leido?'text-slate-600':'font-bold text-slate-900'} truncate">${m.asunto}</p><p class="text-xs text-slate-500 truncate">${m.remitente_nombre} (${m.remitente_rol})</p></div></div><span class="text-[11px] text-slate-400">${new Date(m.created_at).toLocaleDateString('es-CO')}</span></div>`).join('') || `<div class="p-6 text-center text-xs text-slate-400">Sin mensajes.</div>`;
       const visEst = getEstudiantesVisibles(), pendPago = usuarioActual.rol === 'Docente' ? [] : visEst.filter(e => e.estado_pago !== 'Al día');
       const cirPend = circulares.filter(c => !confirmaciones.some(x => x.circular_id === c.id && x.usuario_email === usuarioActual.email));
+      const matPend = usuarioActual.rol === 'Docente' ? [] : visEst.filter(e => !e.matricula_completa);
       let htmlP = '';
       if (pendPago.length) htmlP += `<div onclick="mostrarSeccion('pendientes')" class="cursor-pointer p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold">💳 ${pendPago.length} pago(s) pendiente(s)</div>`;
+      if (matPend.length) htmlP += `<div onclick="mostrarSeccion('matricula')" class="cursor-pointer p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold">📂 ${matPend.length} carpeta(s) de matrícula con papeles pendientes</div>`;
       if (cirPend.length) htmlP += `<div onclick="mostrarSeccion('circulares')" class="cursor-pointer p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-800 font-semibold">📢 ${cirPend.length} circular(es) sin confirmar</div>`;
-      actividades.filter(a => a.tipo === 'Tarea Pendiente').slice(0,2).forEach(t => htmlP += `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs"><strong>📌 ${t.titulo}</strong> (${t.nivel})</div>`);
       document.getElementById('tableroPendientes').innerHTML = htmlP || `<p class="text-xs text-slate-400">¡Todo al día!</p>`;
       document.getElementById('tableroSeguimientos').innerHTML = seguimientos.slice(0,3).map(s => `<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between"><div><strong>${s.estudiante_nombre}</strong> — ${s.tipo}</div><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">${s.estado}</span></div>`).join('') || `<p class="text-xs text-slate-400">0 registros.</p>`;
       document.getElementById('tableroArchivos').innerHTML = archivos.slice(0,3).map(a => `<a href="${a.enlace_url}" target="_blank" class="flex items-start gap-2 p-2 rounded-xl hover:bg-slate-50"><span>📄</span><div><p class="text-xs font-bold">${a.titulo}</p><p class="text-[11px] text-slate-500">${a.descripcion||'Abrir PDF'}</p></div></a>`).join('') || `<p class="text-xs text-slate-400">Sin archivos.</p>`;
@@ -977,7 +1129,7 @@
       document.getElementById('tablaAsistencia').innerHTML = lista.length ? lista.map(e => {
         const r = mapa[e.id] || { estado: 'Presente', alimentacion: 'Completa', siesta: 'Sí', observaciones: '' };
         return `<tr><td class="p-3 font-bold">${e.nombre_completo}<div class="text-[11px] text-slate-400">${e.nivel}</div></td><td class="p-3"><select id="as_est_${e.id}" ${esDoc?'':'disabled'} class="border rounded px-2 py-1 text-xs"><option ${r.estado==='Presente'?'selected':''}>Presente</option><option ${r.estado==='Tarde'?'selected':''}>Tarde</option><option ${r.estado==='Ausente'?'selected':''}>Ausente</option></select></td><td class="p-3"><select id="as_ali_${e.id}" ${esDoc?'':'disabled'} class="border rounded px-2 py-1 text-xs"><option ${r.alimentacion==='Completa'?'selected':''}>Completa</option><option ${r.alimentacion==='Parcial'?'selected':''}>Parcial</option><option ${r.alimentacion==='No comió'?'selected':''}>No comió</option></select></td><td class="p-3"><select id="as_sie_${e.id}" ${esDoc?'':'disabled'} class="border rounded px-2 py-1 text-xs"><option ${r.siesta==='Sí'?'selected':''}>Sí</option><option ${r.siesta==='No'?'selected':''}>No</option></select></td><td class="p-3"><input id="as_obs_${e.id}" ${esDoc?'':'disabled'} value="${r.observaciones||''}" class="w-full border rounded px-2 py-1 text-xs"></td><td class="p-3 text-right" style="${esDoc?'':'display:none'}"><button onclick="guardarAsistenciaFila('${e.id}')" class="px-3 py-1 rounded bg-primary text-white text-xs font-bold">Guardar</button></td></tr>`;
-      }).join('') : `<tr><td colspan="6" class="p-6 text-center text-slate-400">Sin estudiantes en tu(s) curso(s).</td></tr>`;
+      }).join('') : `<tr><td colspan="6" class="p-6 text-center text-slate-400">Sin estudiantes.</td></tr>`;
     }
     async function guardarAsistenciaFila(estId) { const fecha = document.getElementById('fechaAsistencia').value || hoyISO; await db.from('kinder_asistencia').delete().eq('estudiante_id', estId).eq('fecha', fecha); await db.from('kinder_asistencia').insert([{ jardin_id: jardinActual.id, estudiante_id: estId, fecha, estado: document.getElementById('as_est_'+estId).value, alimentacion: document.getElementById('as_ali_'+estId).value, siesta: document.getElementById('as_sie_'+estId).value, observaciones: document.getElementById('as_obs_'+estId).value.trim() }]); mostrarToast('✅ Guardado'); }
     function exportarPlanillaExcel() { const fecha = document.getElementById('fechaAsistencia').value || hoyISO; const ws = XLSX.utils.json_to_sheet(getEstudiantesVisibles().map(e => ({ Fecha: fecha, Estudiante: e.nombre_completo, Curso: e.nivel, Estado: document.getElementById('as_est_'+e.id)?.value || '' }))); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Planilla'); XLSX.writeFile(wb, `Planilla_${fecha}.xlsx`); }
@@ -991,9 +1143,10 @@
     }
     async function actualizarPerfil(e) { e.preventDefault(); const nombre_completo = document.getElementById('editNombrePerfil').value.trim(); await db.from('kinder_usuarios').update({ nombre_completo }).eq('id', usuarioActual.id); usuarioActual.nombre_completo = nombre_completo; aplicarUI(); mostrarToast('✅ Perfil actualizado'); }
     async function cambiarPassword(e) { e.preventDefault(); const { error } = await db.auth.updateUser({ password: document.getElementById('nuevaPass').value }); if (error) return mostrarToast('Error: ' + error.message); e.target.reset(); mostrarToast('✅ Contraseña actualizada'); }
-  </script>
-  if ('serviceWorker' in navigator) {
+
+    if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
     }
+  </script>
 </body>
 </html>
